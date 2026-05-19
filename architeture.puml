@@ -1,0 +1,85 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title CV Job AI Matcher - Backend Architecture
+
+actor User
+actor Reviewer
+
+package "Vue Frontend - Later" {
+  component "Frontend App" as Frontend
+}
+
+package "Spring Boot Backend" {
+  package "Controllers" {
+    component AuthController
+    component CvController
+    component JobDescriptionController
+    component MatchReportController
+    component ReviewerController
+  }
+
+  package "Services" {
+    component AuthService
+    component CvService
+    component PdfExtractionService
+    component JobDescriptionService
+    component MatchReportService
+    component AiReviewService
+    component ReviewerService
+  }
+
+  package "External Clients" {
+    component OpenAiClient
+  }
+
+  package "Repositories" {
+    component UserRepository
+    component CvDocumentRepository
+    component JobDescriptionRepository
+    component MatchReportRepository
+    component ReviewerFeedbackRepository
+  }
+}
+
+database "Local PostgreSQL" as DB
+cloud "OpenAI API" as OpenAI
+
+User --> Frontend
+Reviewer --> Frontend
+
+Frontend --> AuthController
+Frontend --> CvController
+Frontend --> JobDescriptionController
+Frontend --> MatchReportController
+Frontend --> ReviewerController
+
+AuthController --> AuthService
+CvController --> CvService
+JobDescriptionController --> JobDescriptionService
+MatchReportController --> MatchReportService
+ReviewerController --> ReviewerService
+
+CvService --> PdfExtractionService
+MatchReportService --> CvService
+MatchReportService --> JobDescriptionService
+MatchReportService --> AiReviewService
+ReviewerService --> MatchReportService
+
+AiReviewService --> OpenAiClient
+OpenAiClient --> OpenAI
+
+AuthService --> UserRepository
+CvService --> CvDocumentRepository
+JobDescriptionService --> JobDescriptionRepository
+MatchReportService --> MatchReportRepository
+ReviewerService --> ReviewerFeedbackRepository
+
+UserRepository --> DB
+CvDocumentRepository --> DB
+JobDescriptionRepository --> DB
+MatchReportRepository --> DB
+ReviewerFeedbackRepository --> DB
+
+@enduml

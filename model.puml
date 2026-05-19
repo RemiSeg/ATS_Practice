@@ -1,0 +1,87 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+title CV Job AI Matcher - Domain Model
+
+class User {
+  +Long id
+  +String username
+  +String passwordHash
+  +UserRole role
+  +LocalDateTime createdAt
+}
+
+class CvDocument {
+  +Long id
+  +String fileName
+  +String extractedText
+  +LocalDateTime createdAt
+}
+
+class JobDescription {
+  +Long id
+  +String title
+  +String company
+  +String descriptionText
+  +LocalDateTime createdAt
+}
+
+class MatchReport {
+  +Long id
+  +Integer overallScore
+  +String matchedSkillsJson
+  +String missingSkillsJson
+  +String strengthsJson
+  +String weaknessesJson
+  +String experienceMatch
+  +String educationMatch
+  +String recommendation
+  +String aiExplanation
+  +MatchStatus status
+  +LocalDateTime createdAt
+}
+
+class ReviewerFeedback {
+  +Long id
+  +Integer reviewerScore
+  +String reviewerNotes
+  +ReviewerDecision decision
+  +LocalDateTime createdAt
+}
+
+enum UserRole {
+  USER
+  REVIEWER
+}
+
+enum MatchStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REVIEWED
+  APPROVED
+  REJECTED
+}
+
+enum ReviewerDecision {
+  APPROVED
+  REJECTED
+  NEEDS_REVIEW
+}
+
+User "1" --> "many" CvDocument
+User "1" --> "many" JobDescription : creates
+User "1" --> "many" MatchReport
+
+CvDocument "1" --> "many" MatchReport
+JobDescription "1" --> "many" MatchReport
+
+MatchReport "1" --> "0..1" ReviewerFeedback
+User "1" --> "many" ReviewerFeedback : reviewer
+
+User --> UserRole
+MatchReport --> MatchStatus
+ReviewerFeedback --> ReviewerDecision
+
+@enduml

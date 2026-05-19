@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: cv-matcher-postgres
+    environment:
+      POSTGRES_DB: cv_matcher
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - cv_matcher_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  cv_matcher_postgres_data:
